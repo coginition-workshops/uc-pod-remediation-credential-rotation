@@ -57,6 +57,19 @@ class PodFailure:
 
 
 @dataclass
+class EmergencyRotation:
+    """Represents a credential rotation detected outside its scheduled cron window."""
+
+    service_account: str
+    secret_name: str
+    namespace: str
+    last_rotated_at: datetime
+    next_scheduled_window: datetime
+    hours_before_window: float
+    linked_deployments: list[str] = field(default_factory=list)
+
+
+@dataclass
 class RemediationAction:
     """Represents a remediation action to be taken."""
 
